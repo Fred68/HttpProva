@@ -68,11 +68,8 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <None Include="..\..\..\Html\Laragon\LoginPage\server.php">
-      <Link>php\server.php</Link>
-    </None>
-    <None Include="php\DB old\db.inc.php" />
-    <None Include="php\DB old\DB.php" />
+    <None Include="Old DB\db.inc.php" />
+    <None Include="Old DB\DB.php" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -87,9 +84,13 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="..\..\..\Html\Laragon\LoginPage\php\server.inc">
-      <Link>php\server.inc</Link>
-    </Content>
+    <Content Include="php\form.inc" />
+    <Content Include="php\login.inc" />
+    <Content Include="php\server.inc" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>COPY D:\Software\HttpProva\HttpProva\php\*.* D:\Html\Laragon\LoginPage\php\
+</PreBuildEvent>
+  </PropertyGroup>
 </Project>

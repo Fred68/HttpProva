@@ -50,7 +50,7 @@ namespace HttpProva
 			}	
 		}
 
-		private void btExePost_Click(object sender,EventArgs e)
+		private void btTestPost_Click(object sender,EventArgs e)
 		{
 			PostSemplice();
 		}

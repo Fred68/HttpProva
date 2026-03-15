@@ -28,20 +28,20 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			this.btExePost = new System.Windows.Forms.Button();
+			this.btTestPost = new System.Windows.Forms.Button();
 			this.btLogin = new System.Windows.Forms.Button();
 			this.btLogout = new System.Windows.Forms.Button();
 			this.SuspendLayout();
 			// 
-			// btExePost
+			// btTestPost
 			// 
-			this.btExePost.Location = new System.Drawing.Point(64, 78);
-			this.btExePost.Name = "btExePost";
-			this.btExePost.Size = new System.Drawing.Size(117, 42);
-			this.btExePost.TabIndex = 0;
-			this.btExePost.Text = "Esegui POST";
-			this.btExePost.UseVisualStyleBackColor = true;
-			this.btExePost.Click += new System.EventHandler(this.btExePost_Click);
+			this.btTestPost.Location = new System.Drawing.Point(64, 78);
+			this.btTestPost.Name = "btTestPost";
+			this.btTestPost.Size = new System.Drawing.Size(117, 42);
+			this.btTestPost.TabIndex = 0;
+			this.btTestPost.Text = "Prova POST";
+			this.btTestPost.UseVisualStyleBackColor = true;
+			this.btTestPost.Click += new System.EventHandler(this.btTestPost_Click);
 			// 
 			// btLogin
 			// 
@@ -70,7 +70,7 @@
 			this.ClientSize = new System.Drawing.Size(481, 293);
 			this.Controls.Add(this.btLogout);
 			this.Controls.Add(this.btLogin);
-			this.Controls.Add(this.btExePost);
+			this.Controls.Add(this.btTestPost);
 			this.Name = "Form1";
 			this.Text = "Form1";
 			this.ResumeLayout(false);
@@ -79,7 +79,7 @@
 
 		#endregion
 
-		private System.Windows.Forms.Button btExePost;
+		private System.Windows.Forms.Button btTestPost;
 		private System.Windows.Forms.Button btLogin;
 		private System.Windows.Forms.Button btLogout;
 	}

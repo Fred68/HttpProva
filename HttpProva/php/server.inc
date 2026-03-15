@@ -1,0 +1,129 @@
+<?php
+class Connessione
+{
+	var $par;						// Array dei parametri
+	var $sts;						// Stato della connessione
+	var $msg;						// Messaggio
+	var $npar;
+	var $debug = true;
+
+	protected $resp = array();		// Dizionario dei comandi
+
+
+	public function __construct()
+	{
+		$this->npar = 20;
+		$this->par = array();
+		for($i=0; $i < $this->npar; $i++)
+		{
+			$this->par[$i] = "-";	// Parametri validi se length > 1 !!!
+		}
+		$this->msg = "";
+		$this->resp["a"]  = "AAA";
+	}
+
+	public function ReadPost()
+	{
+		$max = $this->npar;
+		for($i=0; $i < $max; $i++)
+		{		
+			$this->par[$i] = "";
+			if(isset($_POST["P$i"]))
+				$this->par[$i] = $_POST["P$i"];		// Aggiungere test
+			else
+				$i = $max+1;
+		}
+	}
+	
+	public function ProcessPost()
+	{
+		$this->msg = "";
+		switch($this->par[0])
+		{
+			case "login":
+			{
+				$this->Login($this->par[1],$this->par[2]);
+			}
+			break;
+			case "logout":
+			{
+				$this->Logout();
+			}
+			break;
+		}
+		echo $this->msg;
+	}
+
+	public function ShowPost()
+	{	
+		if($this->debug)
+		{
+			echo "-----\n";
+			echo "session_id()=".session_id()."\n";
+			if(isset($_SESSION["USER"]))
+			{
+				echo "user=".$_SESSION["USER"]."\n";
+			}
+
+			for($i=0; $i<$this->npar; $i++)
+			{
+				if(strlen(trim($this->par[$i])) > 1)
+				{
+					echo "P[".$i."]=".$this->par[$i]."\n";
+				}
+			}
+			echo "-----\n";
+		}
+	}
+
+	function CheckUser($uname, $upwd)
+	{
+		$ok = -1;
+		if($uname == "pippo" && $upwd == "antani")		// Controlla sul database e...
+		{
+			$ok = 0;		// ...restituisce il n° di utenti connessi (dovrebbe essere 0).
+		}
+		return $ok;
+	}
+
+
+	function Login($uname, $upwd)
+	{
+		if(isset($_SESSION["USER"]))
+		{
+			if($_SESSION["USER"] == $uname)
+			{
+				$this->msg = "Utente ".$_SESSION["USER"]." gia' connesso"."\n";
+			}
+			else
+			{
+				$this->msg = "Connesso con un altro utente: ".$_SESSION["USER"]."\n";
+			}
+		}
+		else
+		{
+			$this->sts = $this->CheckUser($uname, $upwd);
+			echo "sts:".$this->sts;
+			if($this->sts == 0)
+			{
+				$_SESSION["USER"] = $uname;
+				$this->msg =  "Logged: ".$_SESSION["USER"]."\n";
+			}
+			else switch($this->sts)
+			{
+				case -1:
+					$this->msg = "Utente inesistente o password errata"."\n";
+				break;
+			}
+		}
+	}
+
+	function Logout()
+	{
+		echo "Logout..."."\n";
+		session_unset();
+		session_destroy();
+	}
+
+}
+?>
