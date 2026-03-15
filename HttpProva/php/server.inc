@@ -45,6 +45,17 @@ class Connessione
 				$this->Login($this->par[1],$this->par[2]);
 			}
 			break;
+			case "status":
+			{
+				$this->Status();
+			}
+			break;
+			case "comando1":
+			case "comando2":
+			{
+				$this->Comando();
+			}
+			break;
 			case "logout":
 			{
 				$this->Logout();
@@ -86,6 +97,34 @@ class Connessione
 		return $ok;
 	}
 
+	function Status()
+	{
+		if(isset($_SESSION["USER"]))
+		{
+			$this->msg = "Utente ".$_SESSION["USER"]." connesso"."\n";
+		}
+		else
+		{
+			$this->msg = "Nessun utente connesso"."\n";	
+		}
+
+	}
+
+	function Comando()
+	{
+		if(isset($_SESSION["USER"]))
+		{
+			$this->msg = "Comando ".$this->par[0]."\n";
+			$this->msg = $this->msg."[1]=".$this->par[1]."\n";
+			$this->msg = $this->msg."[2]=".$this->par[2]."\n";
+			$this->msg = $this->msg."[3]=".$this->par[3]."\n";
+		}
+		else
+		{
+			$this->msg = "Comando annullato, utente non connesso"."\n";	
+		}
+
+	}
 
 	function Login($uname, $upwd)
 	{
@@ -103,7 +142,7 @@ class Connessione
 		else
 		{
 			$this->sts = $this->CheckUser($uname, $upwd);
-			echo "sts:".$this->sts;
+			echo "sts:".$this->sts."\n";
 			if($this->sts == 0)
 			{
 				$_SESSION["USER"] = $uname;

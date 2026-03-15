@@ -14,7 +14,7 @@ namespace HttpProva
 	{
 		
 		string url = "https://localhost/LoginPage/server.php";
-
+		
 		static Connessione conn = null;
 		
 		public Form1()
@@ -36,12 +36,31 @@ namespace HttpProva
 		{
 			if(conn != null)
 			{
-				LoginForm fl = new LoginForm();
+				string[] desc = new string[]{"Utente","password"};
+				string[] ini = new string[]{"pippo","*"};
+				MultiForm fl = new MultiForm(desc,ini);
 				if(fl.ShowDialog() == DialogResult.OK )
 				{
-					Risposta res = await conn.Login(fl.User,fl.Password);
+					Risposta res = await conn.Login(fl.GetValue(0),fl.GetValue(1));
 					MessageBox.Show($"{res.ToString()}",$"{url}");
 				}
+			}	
+		}
+		private async void Status()
+		{
+			if(conn != null)
+			{
+				Risposta res = await conn.Status();
+				MessageBox.Show($"{res.ToString()}",$"{url}");
+			}		
+		}
+
+		private async void Comando(string[] lista)
+		{
+			if(conn != null)
+			{
+				Risposta res = await conn.Comando(lista);
+				MessageBox.Show($"{res.ToString()}",$"{url}");
 			}	
 		}
 
@@ -63,12 +82,23 @@ namespace HttpProva
 		{
 			Login();
 		}
+		private void btStat_Click(object sender,EventArgs e)
+		{
+			Status();
+		}
 
 		private void btLogout_Click(object sender,EventArgs e)
 		{
 			Logout();
 		}
-
+		private void btCommand1_Click(object sender,EventArgs e)
+		{
+			Comando(new string[]{"comando1","pippo","pluto"});
+		}
+		private void btCommand2_Click(object sender,EventArgs e)
+		{
+			Comando(new string[]{"comando2","paperino"});
+		}
 		private void Form1_FormClosing(object sender,FormClosingEventArgs e)
 		{
 			if(MessageBox.Show("Disconnettersi ed uscire dal programma ?","Chiusura...",MessageBoxButtons.OKCancel) != DialogResult.OK)
@@ -83,5 +113,7 @@ namespace HttpProva
 			Logout();
 		
 		}
+
+		
 	}
 }
