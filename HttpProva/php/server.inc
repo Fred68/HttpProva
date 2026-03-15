@@ -5,7 +5,7 @@ class Connessione
 	var $sts;						// Stato della connessione
 	var $msg;						// Messaggio
 	var $npar;
-	var $debug = true;
+	var $debug = false;
 
 	protected $resp = array();		// Dizionario dei comandi
 
@@ -99,13 +99,14 @@ class Connessione
 
 	function Status()
 	{
+		$this->msg = "session_id()= ".session_id()."\n";
 		if(isset($_SESSION["USER"]))
 		{
-			$this->msg = "Utente ".$_SESSION["USER"]." connesso"."\n";
+			$this->msg = $this->msg."Utente ".$_SESSION["USER"]." connesso"."\n";
 		}
 		else
 		{
-			$this->msg = "Nessun utente connesso"."\n";	
+			$this->msg = $this->msg."Nessun utente connesso"."\n";	
 		}
 
 	}
