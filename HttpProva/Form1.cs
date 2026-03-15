@@ -36,8 +36,12 @@ namespace HttpProva
 		{
 			if(conn != null)
 			{
-				Risposta res = await conn.Login("pippo","antani");
-				MessageBox.Show($"{res.ToString()}",$"{url}");
+				LoginForm fl = new LoginForm();
+				if(fl.ShowDialog() == DialogResult.OK )
+				{
+					Risposta res = await conn.Login(fl.User,fl.Password);
+					MessageBox.Show($"{res.ToString()}",$"{url}");
+				}
 			}	
 		}
 
@@ -63,6 +67,21 @@ namespace HttpProva
 		private void btLogout_Click(object sender,EventArgs e)
 		{
 			Logout();
+		}
+
+		private void Form1_FormClosing(object sender,FormClosingEventArgs e)
+		{
+			if(MessageBox.Show("Disconnettersi ed uscire dal programma ?","Chiusura...",MessageBoxButtons.OKCancel) != DialogResult.OK)
+			{
+				e.Cancel = true;
+			}
+			
+		}
+
+		private void Form1_FormClosed(object sender,FormClosedEventArgs e)
+		{
+			Logout();
+		
 		}
 	}
 }
