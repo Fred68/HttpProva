@@ -33,6 +33,30 @@ namespace HttpProva
 			return r;
 		}
 
+		public async Task<Risposta> Login(string usr, string pwd)
+		{
+			Risposta r = new Risposta();
+			FormUrlEncodedContent stringContent = new FormUrlEncodedContent( new[]
+			{
+				new KeyValuePair<string, string>("P0", "login"),
+				new KeyValuePair<string, string>("P1", usr),
+				new KeyValuePair<string, string>("P2", pwd)
+			});
+			r = await SendHttpAndRead(stringContent);
+			return r;
+		}
+
+		public async Task<Risposta> Logout()
+		{
+			Risposta r = new Risposta();
+			FormUrlEncodedContent stringContent = new FormUrlEncodedContent( new[]
+			{
+				new KeyValuePair<string, string>("P0", "logout")
+			});
+			r = await SendHttpAndRead(stringContent);
+			return r;
+		}
+
 		protected async Task<Risposta> SendHttpAndRead(FormUrlEncodedContent post)
 		{
 			Risposta r = new Risposta();

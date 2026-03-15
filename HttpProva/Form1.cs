@@ -13,7 +13,7 @@ namespace HttpProva
 	public partial class Form1:Form
 	{
 		
-		string url = "http://localhost/LoginPage/server.php";
+		string url = "https://localhost/LoginPage/server.php";
 
 		static Connessione conn = null;
 		
@@ -32,9 +32,37 @@ namespace HttpProva
 			}
 		}
 
+		private async void Login()
+		{
+			if(conn != null)
+			{
+				Risposta res = await conn.Login("pippo","antani");
+				MessageBox.Show($"{res.ToString()}",$"{url}");
+			}	
+		}
+
+		private async void Logout()
+		{
+			if(conn != null)
+			{
+				Risposta res = await conn.Logout();
+				MessageBox.Show($"{res.ToString()}",$"{url}");
+			}	
+		}
+
 		private void btExePost_Click(object sender,EventArgs e)
 		{
 			PostSemplice();
+		}
+
+		private void btLogin_Click(object sender,EventArgs e)
+		{
+			Login();
+		}
+
+		private void btLogout_Click(object sender,EventArgs e)
+		{
+			Logout();
 		}
 	}
 }

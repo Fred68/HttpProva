@@ -29,23 +29,47 @@
 		private void InitializeComponent()
 		{
 			this.btExePost = new System.Windows.Forms.Button();
+			this.btLogin = new System.Windows.Forms.Button();
+			this.btLogout = new System.Windows.Forms.Button();
 			this.SuspendLayout();
 			// 
 			// btExePost
 			// 
 			this.btExePost.Location = new System.Drawing.Point(64, 78);
 			this.btExePost.Name = "btExePost";
-			this.btExePost.Size = new System.Drawing.Size(151, 70);
+			this.btExePost.Size = new System.Drawing.Size(117, 42);
 			this.btExePost.TabIndex = 0;
 			this.btExePost.Text = "Esegui POST";
 			this.btExePost.UseVisualStyleBackColor = true;
 			this.btExePost.Click += new System.EventHandler(this.btExePost_Click);
+			// 
+			// btLogin
+			// 
+			this.btLogin.Location = new System.Drawing.Point(66, 25);
+			this.btLogin.Name = "btLogin";
+			this.btLogin.Size = new System.Drawing.Size(115, 47);
+			this.btLogin.TabIndex = 1;
+			this.btLogin.Text = "Login";
+			this.btLogin.UseVisualStyleBackColor = true;
+			this.btLogin.Click += new System.EventHandler(this.btLogin_Click);
+			// 
+			// btLogout
+			// 
+			this.btLogout.Location = new System.Drawing.Point(187, 25);
+			this.btLogout.Name = "btLogout";
+			this.btLogout.Size = new System.Drawing.Size(115, 47);
+			this.btLogout.TabIndex = 2;
+			this.btLogout.Text = "Logout";
+			this.btLogout.UseVisualStyleBackColor = true;
+			this.btLogout.Click += new System.EventHandler(this.btLogout_Click);
 			// 
 			// Form1
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(481, 293);
+			this.Controls.Add(this.btLogout);
+			this.Controls.Add(this.btLogin);
 			this.Controls.Add(this.btExePost);
 			this.Name = "Form1";
 			this.Text = "Form1";
@@ -56,6 +80,8 @@
 		#endregion
 
 		private System.Windows.Forms.Button btExePost;
+		private System.Windows.Forms.Button btLogin;
+		private System.Windows.Forms.Button btLogout;
 	}
 }
 
